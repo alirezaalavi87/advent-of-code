@@ -5,7 +5,10 @@
             [clojure.string :as str]
             [clojure.test :refer [deftest is testing run-tests]]
             [clojure.edn :as edn]
-            [clojure.java.io :as io]))
+            [clojure.java.io :as io]
+            [aoc.util.main :refer [parse-input-by-newline
+                                   num->digits
+                                   digits->number]]))
 
 ;; # Day3: Lobby
 ;; Each line of your input is a **battery band** where each digit corresponds to
@@ -18,28 +21,12 @@
 ;; ## Utilities
 
 ;; Notice how we have to use BigInteger throughout because the actual input has numbers of 100 digits! so `Long` will not work here.
-(defn num->digits
-  [^BigInteger n]
-  (mapv #(- (int %) 48) (BigInteger/.toString n)))
-
-(defn digits->number
-  "Turn a vector of numbers to a single number.
-  Only works with valid, positive digits. (0 0 1 2) is an invalid input for example.
-  E.x. (1 2 4) -> 124"
-  [v]
-  (BigInteger/new (apply str v)))
-
-(deftest digits->number-test
-  (is (= 893 (digits->number [893])))
-  (is (= 241010 (digits->number [24 1 0 10]))))
-
 (defn parse-input!
   "Parse input to vector of vectors.
   Each vector defining the joltages of batteries from a bank"
   [path]
   (mapv #(num->digits (BigInteger/new %))
-        (-> (slurp path)
-            (str/split #"\n"))))
+        (parse-input-by-newline path)))
 
 (def test-input
   (parse-input! "src/aoc/2025/day3/input.test.txt"))
