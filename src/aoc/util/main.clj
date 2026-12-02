@@ -1,7 +1,8 @@
 ;; Helper Functions of AoC
 
 (ns aoc.util.main
-  (:require [clojure.data.int-map :as i]))
+  (:require [clojure.data.int-map :as i]
+            [clojure.test :refer [deftest is testing]]))
 
 ;; Thanks to narimiran/aoc2024
 (defn grid->point-map
@@ -30,3 +31,25 @@
              ;; If no multiplier, use the coordinates as the key
              [[x y] char])))))
 
+;; ## Input utils
+;; TODO: use multimethod (or protocol?) to handle different types of number (long, biginteger etc.)
+(defn num->digits
+  [^BigInteger n]
+  (mapv #(- (int %) 48) (BigInteger/.toString n)))
+
+;; TODO: use multimethod (or protocol?) to handle different types of number (long, biginteger etc.)
+(defn digits->number
+  "Turn a vector of numbers to a single number.
+  Only works with valid, positive digits. (0 0 1 2) is an invalid input for example.
+  E.x. (1 2 4) -> 124"
+  [v]
+  (BigInteger/new (apply str v)))
+
+(deftest digits->number-test
+  (is (= 893 (digits->number [893])))
+  (is (= 241010 (digits->number [24 1 0 10]))))
+
+(defn parse-input-by-newline [path]
+  "Parse the input data to vector of strings"
+  (-> (slurp path)
+      clojure.string/split-lines))

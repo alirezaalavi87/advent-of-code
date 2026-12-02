@@ -6,7 +6,8 @@
    [nextjournal.clerk :as clerk]
    [nextjournal.clerk.viewer :as viewer]
    [clojure.string :as str]
-   [criterium.core :as c]))
+   [criterium.core :as c]
+   [aoc.util.main :refer [parse-input-by-newline]]))
 
 ;; # Day1: Secret Enterance
 ;;
@@ -19,6 +20,7 @@
 ^{::clerk/visibility {:code :hide :result :hide}}
 (defn defn? [cell]
   (some-> cell :result :nextjournal/value ::clerk/var-from-def deref fn?))
+
 ^{::clerk/visibility {:code :hide :result :hide}}
 (def custom-cell-viewer
   (update viewer/cell-viewer
@@ -34,16 +36,11 @@
 (clerk/add-viewers! [custom-cell-viewer])
 
 ;; ## Parsing input and mock input
-(defn parse-input
-  "Parse the input data to vector of strings"
-  [path]
-  (->> (slurp path)
-       (str/split-lines)))
 
 ;; The test(mock) input
 ^{:nextjournal.clerk/visibility {:result :show}}
 (def test-input
-  (parse-input "src/aoc/2025/day1/input.test.txt"))
+  (parse-input-by-newline "src/aoc/2025/day1/input.test.txt"))
 
 ;; ## Helper functions
 (defn turn-dial
@@ -98,8 +95,8 @@
 ;; Benchmark with actual input:
 ;; ```clojure
 ;; (require '[criterium.core :as c])
-;; (c/quick-bench (part-1 (parse-input "src/aoc/2025/day1/input.txt")))
-;; (count (parse-input "src/aoc/2025/day1/input.txt")) ; 4446
+;; (c/quick-bench (part-1 (parse-input-by-newline "src/aoc/2025/day1/input.txt")))
+;; (count (parse-input-by-newline "src/aoc/2025/day1/input.txt")) ; 4446
 ;; ```
 ;; Results:
 ;; ```
@@ -117,7 +114,7 @@
 
 ; ```clojure
 ; (def full-input
-;   (parse-input "src/aoc/2025/day1/input.txt"))
+;   (parse-input-by-newline "src/aoc/2025/day1/input.txt"))
 ;
 ; ^{:nextjournal.clerk/visibility {:result :show}}
 ; (def input-sizes
@@ -285,10 +282,10 @@
 
 ; The performance seems pretty good too. Almost instantaneous results.
 
-#_(c/quick-bench (part-1 (parse-input "src/aoc/2025/day1/input.txt")))
-#_(c/quick-bench (part-2 (parse-input "src/aoc/2025/day1/input.txt")))
+#_(c/quick-bench (part-1 (parse-input-by-newline "src/aoc/2025/day1/input.txt")))
+#_(c/quick-bench (part-2 (parse-input-by-newline "src/aoc/2025/day1/input.txt")))
 ; ```clojure
-; (c/quick-bench (part-2 (parse-input "src/aoc/2025/day1/input.txt")))
+; (c/quick-bench (part-2 (parse-input-by-newline "src/aoc/2025/day1/input.txt")))
 ; ```
 ; Results:
 ; ```
