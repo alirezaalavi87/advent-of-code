@@ -16,17 +16,12 @@ I might solve a puzzle with different tools and languages just for fun or
 comparison. Currently, most of the solutions are implemented with functional
 programming and in Clojure.
 
-I gather the solutions as a notebook with [Clerk notebooks](https://clerk.vision)
-and this is the first page.
-
-You can just explore the source code, or view it as a notebook with clerk,
+I gather the solutions as a notebook with [Clerk notebooks](https://clerk.vision).\
+You can just explore the source code, or view it as a notebook here on the web,
 so you get cleaner interface and visualizations (recommended).
 
 [narimiran](https://github.com/narimiran/aoc2024) inspired me for creating
 this notebook.
-
-There are some utility functions that make redundant tasks in simpler.
-They are located at `src/aoc/util`
 
 ## AoC 2026
 
