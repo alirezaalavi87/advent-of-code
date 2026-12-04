@@ -24,8 +24,8 @@
                                ;; notebooks to be built, accepts globs patterns
                       :exec-args {:git/url "https://github.com/alirezaalavi87/advent-of-code"
                                   :paths ["index.md"
-                                          "src/aoc/2025/**.md"
-                                          "src/aoc/2025/**.clj"
+                                          "src/aoc/**.md"
+                                          "src/aoc/**.clj"
                                           "src/aoc/util/**.clj"]
                                   :index "index.md"}
                       :main-opts ["-m" "babashka.cli.exec"]}}}
