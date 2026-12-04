@@ -34,7 +34,7 @@
 
 ;; The solution with actual inputs runs in 1.97 msecs so we won't bother further.
 
-;; Part 2
+;; ## Part 2
 ;;
 ;; Find the results of multiplication of the three **least** common IDs.
 ;; (I won't even bother with making a more generic functino so both part 1 and 2 can use it)
