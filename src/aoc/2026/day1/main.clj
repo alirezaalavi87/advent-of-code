@@ -17,7 +17,7 @@
 
 (defn- top-n-freq
   "Return the n most frequent entries in vector v
-  Returns a col of vectors ([a b]) where a is the entry and b is the frequency"
+  Returns a col  where a is the entry and b is the frequency"
   [n coll]
   (take n
         (sort-by val > (frequencies coll))))

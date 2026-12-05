@@ -31,21 +31,23 @@
              [[x y] char])))))
 
 ;; ## Input utils
-;; TODO: use multimethod (or protocol?) to handle different types of number (long, biginteger etc.)
 (defn num->digits
-  [^BigInteger n]
-  (mapv #(- (int %) 48) (BigInteger/.toString n)))
+  "Expects natural number as input.
+  
+  Ex: 123 -> [1 2 3]"
+  [n]
+  (mapv #(- (int %) 48) (str (abs n))))
 
-#_(deftest num->digits-test
-    (testing "Positive numbers"
-      (is (= (num->digits 1) [1]))
-      (is (= (num->digits 123) [1 2 3]))
-      (is (= (num->digits 1234567899) [1 2 3 4 5 6 7 8 9 9])))
-    (testing "Negative numbers"
-      (is (= (num->digits -1) [1]))
-      (is (= (num->digits -123) [1 2 3])))
-    (testing "Edge cases"
-      (is (= (num->digits 0) [0]))))
+(deftest num->digits-test
+  (testing "Positive numbers"
+    (is (= (num->digits 1) [1]))
+    (is (= (num->digits 123) [1 2 3]))
+    (is (= (num->digits 1234567899) [1 2 3 4 5 6 7 8 9 9])))
+  (testing "Negative numbers"
+    (is (= (num->digits -1) [1]))
+    (is (= (num->digits -123) [1 2 3])))
+  (testing "Edge cases"
+    (is (= (num->digits 0) [0]))))
 
 ;; TODO: use multimethod (or protocol?) to handle different types of number (long, biginteger etc.)
 (defn digits->number
@@ -59,7 +61,7 @@
   (is (= 893 (digits->number [893])))
   (is (= 241010 (digits->number [24 1 0 10]))))
 
-(defn parse-input-by-newline 
+(defn parse-input-by-newline
   "Parse the input data to vector of strings"
   [path]
   (-> (slurp path)
