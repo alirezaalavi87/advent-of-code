@@ -1,7 +1,6 @@
-;; Helper Functions of AoC
-
 (ns aoc.util.main
   (:require [clojure.data.int-map :as i]
+            [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]))
 
 ;; Thanks to narimiran/aoc2024
@@ -37,6 +36,17 @@
   [^BigInteger n]
   (mapv #(- (int %) 48) (BigInteger/.toString n)))
 
+#_(deftest num->digits-test
+    (testing "Positive numbers"
+      (is (= (num->digits 1) [1]))
+      (is (= (num->digits 123) [1 2 3]))
+      (is (= (num->digits 1234567899) [1 2 3 4 5 6 7 8 9 9])))
+    (testing "Negative numbers"
+      (is (= (num->digits -1) [1]))
+      (is (= (num->digits -123) [1 2 3])))
+    (testing "Edge cases"
+      (is (= (num->digits 0) [0]))))
+
 ;; TODO: use multimethod (or protocol?) to handle different types of number (long, biginteger etc.)
 (defn digits->number
   "Turn a vector of numbers to a single number.
@@ -49,7 +59,8 @@
   (is (= 893 (digits->number [893])))
   (is (= 241010 (digits->number [24 1 0 10]))))
 
-(defn parse-input-by-newline [path]
+(defn parse-input-by-newline 
   "Parse the input data to vector of strings"
+  [path]
   (-> (slurp path)
-      clojure.string/split-lines))
+      str/split-lines))

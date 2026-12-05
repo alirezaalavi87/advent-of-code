@@ -11,7 +11,7 @@
   (clerk/serve! {:watch-paths ["src"] :port 7777})
 
   ;; either call `clerk/show!` explicitly to show a given notebook, or use the File Watcher described below.
-  (clerk/show! "src/aoc/2025/day1/main.clj")
+  (clerk/show! "src/aoc/2025/day3/main.clj")
 
   (clerk/halt!)
 
@@ -19,9 +19,10 @@
   (nextjournal.clerk/show! 'nextjournal.clerk.tap)
 
   (clerk/build! {:paths ["index.md"
-                         "src/aoc/2025/**.md"
+                         "src/aoc/util/**.clj"
+                         "src/aoc/**.md"
                          "src/aoc/2025/**.clj"
-                         "src/aoc/util/**.clj"]
+                         "src/aoc/2026/**.clj"]
                  ; :compile-css true
                  ; :ssr true
                  :index "index.md"})

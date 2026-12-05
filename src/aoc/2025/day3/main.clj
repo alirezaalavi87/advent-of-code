@@ -2,8 +2,7 @@
 (ns aoc.2025.day3.main
   {:nextjournal.clerk/toc true}
   (:require [nextjournal.clerk :as clerk]
-            [clojure.string :as str]
-            [clojure.test :refer [deftest is testing run-tests]]
+            [clojure.test :refer [deftest is run-tests]]
             [clojure.edn :as edn]
             [clojure.java.io :as io]
             [aoc.util.main :refer [parse-input-by-newline
@@ -144,6 +143,8 @@
 (clerk/plotly {:data [{:x (take 8 batteries-full-range)
                        :y (take 8 total-max-joltage-per-full-range)
                        :mode "lines"}]})
+
+;; Interestingly, They all look the same.
 
 ;; ---
 (run-tests)
